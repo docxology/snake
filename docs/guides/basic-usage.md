@@ -23,7 +23,7 @@ For dimensions with known records, you can retrieve them directly:
 
 ```python
 from snake_in_box import get_known_snake, get_known_record
-from snake_in_box.benchmarks import validate_known_snake
+from snake_in_box.benchmarks.known_snakes import validate_known_snake
 
 # Get known record for dimension 13
 record = get_known_record(13)  # Returns 2854
