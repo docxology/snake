@@ -48,7 +48,7 @@ Welcome to the comprehensive documentation for the Snake-in-the-Box Python packa
 ## Manuscript and evidence
 
 - [Canonical methods manuscript and render recipe](manuscript/README.md)
-- [Thomas E. Ace reference publication](reference/ace-2025.pdf) and its [text transcription](reference/ace-2025-text.md)
+- [Reference guide](reference/README.md) for the [Ace publication](reference/ace-2025.pdf), its [transcription](reference/ace-2025-text.md), and record verification
 - [Retained search artifacts](../output/)
 
 ## Quick Links
