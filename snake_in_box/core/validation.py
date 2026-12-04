@@ -1,5 +1,6 @@
 """Validation functions for snake-in-the-box solutions."""
 
+from operator import index
 from typing import List, Tuple
 from .transitions import transition_to_vertex
 
@@ -29,7 +30,7 @@ def hamming_distance(a: int, b: int) -> int:
     >>> hamming_distance(0b000, 0b111)
     3
     """
-    return bin(a ^ b).count('1')
+    return index(a ^ b).bit_count()
 
 
 def validate_snake(vertex_sequence: List[int]) -> Tuple[bool, str]:
