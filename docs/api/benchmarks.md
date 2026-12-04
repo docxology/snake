@@ -74,7 +74,7 @@ Validate a known snake from database.
 
 **Example:**
 ```python
-from snake_in_box.benchmarks import validate_known_snake
+from snake_in_box.benchmarks.known_snakes import validate_known_snake
 is_valid, msg = validate_known_snake(13)
 print(f"Valid: {is_valid}")
 ```
