@@ -102,7 +102,7 @@ Known results:
 - Dimension 6: Maximum length = 26 (optimal)
 - Dimension 7: Known lower bound = 50
 - Dimension 8: Known lower bound = 97
-- Dimension 9: Known lower bound = 188
+- Dimension 9: Known lower bound = 190
 - Dimension 10: Known lower bound = 373
 - Dimension 11: Known lower bound = 732
 - Dimension 12: Known lower bound = 1439

@@ -11,7 +11,8 @@ def analyze_single_dimension(
     dimension: int,
     use_known: bool = True,
     memory_limit_gb: float = 2.0,
-    verbose: bool = False
+    verbose: bool = False,
+    timeout_hours: float = None
 ) -> Dict:
     """Analyze a single dimension using modular calculation.
     
@@ -25,6 +26,8 @@ def analyze_single_dimension(
         Memory limit for search (default: 2.0)
     verbose : bool, optional
         Print progress (default: False)
+    timeout_hours : float, optional
+        Maximum time to spend searching in hours (default: None, no timeout)
     
     Returns
     -------
@@ -51,6 +54,7 @@ def analyze_single_dimension(
         N=dimension,
         use_known=use_known,
         memory_limit_gb=memory_limit_gb,
+        timeout_hours=timeout_hours,
         verbose=verbose
     )
     
@@ -67,6 +71,7 @@ def analyze_single_dimension(
         'computation_time_seconds': calc_result.get('computation_time_seconds', 0.0),
         'computation_time_hours': calc_result.get('computation_time_hours', 0.0),
         'method': calc_result.get('method', 'failed'),
+        'timed_out': calc_result.get('timed_out', False),
         'metadata': calc_result.get('metadata', {})
     }
     

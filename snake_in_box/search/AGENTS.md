@@ -166,7 +166,7 @@ See `tests/test_search/`:
 From Ace (2025):
 - Dimension 7: 50
 - Dimension 8: 97
-- Dimension 9: 188 (Wynn)
+- Dimension 9: 190 (Wynn)
 - Dimension 10: 373
 - Dimension 11: 732 (new lower bound)
 - Dimension 12: 1439 (new lower bound)

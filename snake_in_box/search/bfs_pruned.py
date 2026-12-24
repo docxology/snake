@@ -11,7 +11,8 @@ from .fitness import SimpleFitnessEvaluator
 def pruned_bfs_search(
     dimension: int,
     memory_limit_gb: float = 18.0,
-    verbose: bool = True
+    verbose: bool = True,
+    deadline: Optional[float] = None
 ) -> Optional[SnakeNode]:
     """Execute heuristically-pruned breadth-first search for snake-in-the-box.
     
@@ -27,6 +28,9 @@ def pruned_bfs_search(
         Maximum memory usage in gigabytes (default: 18)
     verbose : bool, optional
         Print progress information (default: True)
+    deadline : float, optional
+        Absolute ``time.time()`` deadline. When reached, the search stops and
+        returns the best snake found so far (default: None, no deadline).
     
     Returns
     -------
@@ -37,17 +41,12 @@ def pruned_bfs_search(
         - fitness: float
         - vertices_bitmap: HypercubeBitmap
         Returns None if search fails
-    
-    Examples
-    --------
-    >>> result = pruned_bfs_search(dimension=3, verbose=False)
-    >>> result.get_length()
-    4
     """
     # Initialize with empty snake at origin
     current_level: List[SnakeNode] = [SnakeNode([], dimension)]
     best_snake: Optional[SnakeNode] = None
     max_length = 0
+    timed_out = False
     
     level_count = 0
     start_time = time.time()
@@ -55,11 +54,17 @@ def pruned_bfs_search(
     total_nodes_explored = 0
     
     while current_level:
+        if deadline is not None and time.time() >= deadline:
+            timed_out = True
+            break
         level_start_time = time.time()
         next_level: List[SnakeNode] = []
         
         # Generate all children for current level
         for node in current_level:
+            if deadline is not None and time.time() >= deadline:
+                timed_out = True
+                break
             # Get legal next dimensions (canonical form)
             legal_dims = get_legal_next_dimensions(node.transition_sequence)
             
@@ -85,6 +90,9 @@ def pruned_bfs_search(
                         # Extension invalid, skip
                         continue
         
+        if timed_out:
+            break
+
         # Prune if memory limit exceeded
         if estimate_memory_usage(next_level) > memory_limit_gb:
             if verbose:
@@ -120,12 +128,13 @@ def pruned_bfs_search(
             'total_time': total_time,
             'level_count': level_count,
             'nodes_explored': total_nodes_explored,
-            'level_times': level_times
+            'level_times': level_times,
+            'timed_out': timed_out
         }
     
     if verbose:
         print(f"Search completed: {total_time:.2f}s, {level_count} levels, {total_nodes_explored} nodes explored")
-    
+
     return best_snake
 
 

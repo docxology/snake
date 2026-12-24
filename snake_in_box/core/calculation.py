@@ -55,6 +55,13 @@ def calculate_snake_for_dimension(
         raise ValueError(f"Dimension N must be >= 1, got {N}")
     
     start_time = time.time()
+    deadline = None
+    if timeout_hours is not None:
+        deadline = start_time + max(0.0, timeout_hours) * 3600.0
+
+    def _expired() -> bool:
+        return deadline is not None and time.time() >= deadline
+
     result = {
         'snake_node': None,
         'computation_time_seconds': 0.0,
@@ -63,6 +70,7 @@ def calculate_snake_for_dimension(
         'dimension': N,
         'length': 0,
         'is_valid': False,
+        'timed_out': False,
         'metadata': {}
     }
     
@@ -89,6 +97,16 @@ def calculate_snake_for_dimension(
             except Exception as e:
                 if verbose:
                     print(f"Dimension {N}: Error creating known snake: {e}")
+
+    if _expired():
+        elapsed = time.time() - start_time
+        result['computation_time_seconds'] = elapsed
+        result['computation_time_hours'] = elapsed / 3600.0
+        result['timed_out'] = True
+        result['metadata'] = {'error': 'timeout', 'timed_out': True}
+        if verbose:
+            print(f"Dimension {N}: Timeout before search started")
+        return result
     
     # For small dimensions (N <= 8), try direct search
     if N <= 8:
@@ -98,9 +116,13 @@ def calculate_snake_for_dimension(
             node = pruned_bfs_search(
                 dimension=N,
                 memory_limit_gb=memory_limit_gb,
-                verbose=verbose
+                verbose=verbose,
+                deadline=deadline
             )
             elapsed = time.time() - start_time
+            timed_out = bool(
+                _expired() or (node and getattr(node, '_search_metadata', {}).get('timed_out'))
+            )
             
             if node:
                 result['snake_node'] = node
@@ -109,15 +131,25 @@ def calculate_snake_for_dimension(
                 result['method'] = 'search'
                 result['length'] = node.get_length()
                 result['is_valid'] = True
+                result['timed_out'] = timed_out
                 
                 # Extract search metadata if available
                 if hasattr(node, '_search_metadata'):
-                    result['metadata'] = node._search_metadata
+                    result['metadata'] = dict(node._search_metadata)
                 else:
                     result['metadata'] = {'search_method': 'direct'}
+                result['metadata']['timed_out'] = timed_out
                 
                 if verbose:
                     print(f"Dimension {N}: Search completed (length {result['length']}, {elapsed:.2f}s)")
+                return result
+            elif timed_out:
+                result['computation_time_seconds'] = elapsed
+                result['computation_time_hours'] = elapsed / 3600.0
+                result['timed_out'] = True
+                result['metadata'] = {'error': 'timeout', 'timed_out': True}
+                if verbose:
+                    print(f"Dimension {N}: Search timed out")
                 return result
         except Exception as e:
             if verbose:
@@ -125,6 +157,15 @@ def calculate_snake_for_dimension(
     
     # For high dimensions (N >= 9), try priming strategy
     if N >= 9:
+        if _expired():
+            elapsed = time.time() - start_time
+            result['computation_time_seconds'] = elapsed
+            result['computation_time_hours'] = elapsed / 3600.0
+            result['timed_out'] = True
+            result['metadata'] = {'error': 'timeout', 'timed_out': True}
+            if verbose:
+                print(f"Dimension {N}: Timeout before priming started")
+            return result
         if verbose:
             print(f"Dimension {N}: Attempting priming strategy...")
         
@@ -161,17 +202,20 @@ def calculate_snake_for_dimension(
                         lower_dimension_snake=seed_seq,
                         target_dimension=N,
                         memory_limit_gb=extended_memory,
-                        verbose=verbose
+                        verbose=verbose,
+                        deadline=deadline
                     )
                 else:
                     extended_seq = prime_search(
                         lower_dimension_snake=seed_seq,
                         target_dimension=N,
                         memory_limit_gb=memory_limit_gb,
-                        verbose=verbose
+                        verbose=verbose,
+                        deadline=deadline
                     )
                 
                 elapsed = time.time() - start_time
+                timed_out = _expired()
                 
                 if extended_seq and len(extended_seq) > len(seed_seq):
                     node = SnakeNode(extended_seq, N)
@@ -185,8 +229,10 @@ def calculate_snake_for_dimension(
                         'seed_dimension': seed_dim,
                         'seed_length': len(seed_seq),
                         'extended_length': len(extended_seq),
-                        'extension': len(extended_seq) - len(seed_seq)
+                        'extension': len(extended_seq) - len(seed_seq),
+                        'timed_out': timed_out
                     }
+                    result['timed_out'] = timed_out
                     
                     if verbose:
                         extension = len(extended_seq) - len(seed_seq)
@@ -205,8 +251,10 @@ def calculate_snake_for_dimension(
                         'seed_dimension': seed_dim,
                         'seed_length': len(seed_seq),
                         'extended_length': len(extended_seq),
-                        'note': 'Search attempted but no extension found - using seed as valid lower bound'
+                        'note': 'Search attempted but no extension found - using seed as valid lower bound',
+                        'timed_out': timed_out
                     }
+                    result['timed_out'] = timed_out
                     if verbose:
                         print(f"Dimension {N}: Priming attempted but no extension found (length {result['length']}, {elapsed:.2f}s)")
                     return result
@@ -221,15 +269,28 @@ def calculate_snake_for_dimension(
                     traceback.print_exc()
     
     # If all methods failed, try direct search as last resort
+    if _expired():
+        elapsed = time.time() - start_time
+        result['computation_time_seconds'] = elapsed
+        result['computation_time_hours'] = elapsed / 3600.0
+        result['timed_out'] = True
+        result['metadata'] = {'error': 'timeout', 'timed_out': True}
+        if verbose:
+            print(f"Dimension {N}: Timeout before fallback search")
+        return result
     if verbose:
         print(f"Dimension {N}: Attempting direct search as last resort...")
     try:
         node = pruned_bfs_search(
             dimension=N,
             memory_limit_gb=memory_limit_gb,
-            verbose=verbose
+            verbose=verbose,
+            deadline=deadline
         )
         elapsed = time.time() - start_time
+        timed_out = bool(
+            _expired() or (node and getattr(node, '_search_metadata', {}).get('timed_out'))
+        )
         
         if node:
             result['snake_node'] = node
@@ -238,7 +299,16 @@ def calculate_snake_for_dimension(
             result['method'] = 'search'
             result['length'] = node.get_length()
             result['is_valid'] = True
-            result['metadata'] = {'search_method': 'direct_fallback'}
+            result['timed_out'] = timed_out
+            result['metadata'] = {'search_method': 'direct_fallback', 'timed_out': timed_out}
+            return result
+        elif timed_out:
+            result['computation_time_seconds'] = elapsed
+            result['computation_time_hours'] = elapsed / 3600.0
+            result['timed_out'] = True
+            result['metadata'] = {'error': 'timeout', 'timed_out': True}
+            if verbose:
+                print(f"Dimension {N}: Fallback search timed out")
             return result
     except Exception as e:
         if verbose:

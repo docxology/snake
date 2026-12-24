@@ -1,35 +1,38 @@
 # Snake-in-the-Box Analysis Report
 
-Generated: 2025-11-06 15:08:02
+Generated: 2026-12-23 19:51:18
 
 ## Executive Summary
 
-- **Total Dimensions Analyzed**: 13
-- **Valid Snakes**: 13
+- **Total Dimensions Analyzed**: 16
+- **Valid Snakes**: 16
 - **Invalid Snakes**: 0
-- **From Known Records**: 0
+- **From Known Records**: 5
 - **From Search**: 0
-- **Matches Known Records**: 0
-- **Total Analysis Time**: 0.20 seconds
-- **Average Time per Dimension**: 0.02 seconds
+- **Matches Known Records**: 9
+- **Total Analysis Time**: 0.09 seconds
+- **Average Time per Dimension**: 0.01 seconds
 
 ## Results by Dimension
 
 | Dimension | Length | Valid | Method | Known Record | Matches | Time (s) |
 |-----------|--------|-------|--------|--------------|---------|----------|
 | 1 | 1 | ✓ | generated | N/A | ✗ | 0.00 |
-| 2 | 3 | ✓ | generated | N/A | ✗ | 0.00 |
-| 3 | 4 | ✓ | generated | 4 | ✗ | 0.00 |
-| 4 | 7 | ✓ | generated | 7 | ✗ | 0.00 |
-| 5 | 12 | ✓ | generated | 13 | ✗ | 0.00 |
-| 6 | 21 | ✓ | generated | 26 | ✗ | 0.00 |
-| 7 | 28 | ✓ | generated | 50 | ✗ | 0.00 |
-| 8 | 36 | ✓ | generated | 97 | ✗ | 0.00 |
-| 9 | 190 | ✓ | generated | 188 | ✗ | 0.00 |
-| 10 | 373 | ✓ | generated | 373 | ✗ | 0.01 |
-| 11 | 732 | ✓ | generated | 732 | ✗ | 0.03 |
-| 12 | 1439 | ✓ | generated | 1439 | ✗ | 0.05 |
-| 13 | 2854 | ✓ | generated | 2854 | ✗ | 0.11 |
+| 2 | 2 | ✓ | generated | N/A | ✗ | 0.00 |
+| 3 | 4 | ✓ | generated | 4 | ✓ | 0.00 |
+| 4 | 7 | ✓ | generated | 7 | ✓ | 0.00 |
+| 5 | 13 | ✓ | generated | 13 | ✓ | 0.00 |
+| 6 | 26 | ✓ | generated | 26 | ✓ | 0.00 |
+| 7 | 26 | ✓ | generated | 50 | ✗ | 0.00 |
+| 8 | 26 | ✓ | generated | 97 | ✗ | 0.00 |
+| 9 | 190 | ✓ | known | 190 | ✓ | 0.00 |
+| 10 | 373 | ✓ | known | 373 | ✓ | 0.00 |
+| 11 | 732 | ✓ | known | 732 | ✓ | 0.00 |
+| 12 | 1439 | ✓ | known | 1439 | ✓ | 0.01 |
+| 13 | 2854 | ✓ | known | 2854 | ✓ | 0.01 |
+| 14 | 2854 | ✓ | lower_bound | N/A | ✗ | 0.01 |
+| 15 | 2854 | ✓ | lower_bound | N/A | ✗ | 0.02 |
+| 16 | 2854 | ✓ | lower_bound | N/A | ✗ | 0.03 |
 
 ## Detailed Results
 
@@ -43,7 +46,7 @@ Generated: 2025-11-06 15:08:02
 
 ### Dimension 2
 
-- **Length**: 3
+- **Length**: 2
 - **Valid**: Yes
 - **Method**: generated
 - **Search Time**: 0.00 seconds
@@ -56,7 +59,7 @@ Generated: 2025-11-06 15:08:02
 - **Method**: generated
 - **Search Time**: 0.00 seconds
 - **Known Record**: 4
-- **Matches Known**: No
+- **Matches Known**: Yes
 - **Validation**: Valid snake
 
 ### Dimension 4
@@ -66,32 +69,32 @@ Generated: 2025-11-06 15:08:02
 - **Method**: generated
 - **Search Time**: 0.00 seconds
 - **Known Record**: 7
-- **Matches Known**: No
+- **Matches Known**: Yes
 - **Validation**: Valid snake
 
 ### Dimension 5
 
-- **Length**: 12
+- **Length**: 13
 - **Valid**: Yes
 - **Method**: generated
 - **Search Time**: 0.00 seconds
 - **Known Record**: 13
-- **Matches Known**: No
+- **Matches Known**: Yes
 - **Validation**: Valid snake
 
 ### Dimension 6
 
-- **Length**: 21
+- **Length**: 26
 - **Valid**: Yes
 - **Method**: generated
 - **Search Time**: 0.00 seconds
 - **Known Record**: 26
-- **Matches Known**: No
+- **Matches Known**: Yes
 - **Validation**: Valid snake
 
 ### Dimension 7
 
-- **Length**: 28
+- **Length**: 26
 - **Valid**: Yes
 - **Method**: generated
 - **Search Time**: 0.00 seconds
@@ -101,7 +104,7 @@ Generated: 2025-11-06 15:08:02
 
 ### Dimension 8
 
-- **Length**: 36
+- **Length**: 26
 - **Valid**: Yes
 - **Method**: generated
 - **Search Time**: 0.00 seconds
@@ -113,56 +116,80 @@ Generated: 2025-11-06 15:08:02
 
 - **Length**: 190
 - **Valid**: Yes
-- **Method**: generated
+- **Method**: known
 - **Search Time**: 0.00 seconds
-- **Known Record**: 188
-- **Matches Known**: No
+- **Known Record**: 190
+- **Matches Known**: Yes
 - **Validation**: Valid snake
 
 ### Dimension 10
 
 - **Length**: 373
 - **Valid**: Yes
-- **Method**: generated
-- **Search Time**: 0.01 seconds
+- **Method**: known
+- **Search Time**: 0.00 seconds
 - **Known Record**: 373
-- **Matches Known**: No
+- **Matches Known**: Yes
 - **Validation**: Valid snake
 
 ### Dimension 11
 
 - **Length**: 732
 - **Valid**: Yes
-- **Method**: generated
-- **Search Time**: 0.03 seconds
+- **Method**: known
+- **Search Time**: 0.00 seconds
 - **Known Record**: 732
-- **Matches Known**: No
+- **Matches Known**: Yes
 - **Validation**: Valid snake
 
 ### Dimension 12
 
 - **Length**: 1439
 - **Valid**: Yes
-- **Method**: generated
-- **Search Time**: 0.05 seconds
+- **Method**: known
+- **Search Time**: 0.01 seconds
 - **Known Record**: 1439
-- **Matches Known**: No
+- **Matches Known**: Yes
 - **Validation**: Valid snake
 
 ### Dimension 13
 
 - **Length**: 2854
 - **Valid**: Yes
-- **Method**: generated
-- **Search Time**: 0.11 seconds
+- **Method**: known
+- **Search Time**: 0.01 seconds
 - **Known Record**: 2854
-- **Matches Known**: No
+- **Matches Known**: Yes
+- **Validation**: Valid snake
+
+### Dimension 14
+
+- **Length**: 2854
+- **Valid**: Yes
+- **Method**: lower_bound
+- **Search Time**: 0.01 seconds
+- **Validation**: Valid snake
+
+### Dimension 15
+
+- **Length**: 2854
+- **Valid**: Yes
+- **Method**: lower_bound
+- **Search Time**: 0.02 seconds
+- **Validation**: Valid snake
+
+### Dimension 16
+
+- **Length**: 2854
+- **Valid**: Yes
+- **Method**: lower_bound
+- **Search Time**: 0.03 seconds
 - **Validation**: Valid snake
 
 ## Statistics
 
-- **Total Length**: 5700
-- **Average Length**: 438.46
+- **Total Length**: 14255
+- **Average Length**: 890.94
 - **Maximum Length**: 2854
 - **Minimum Length**: 1
 

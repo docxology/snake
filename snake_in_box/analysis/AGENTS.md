@@ -169,6 +169,11 @@ scripts; the `scripts/run_analysis.py` front door delegates here.
 - `run_full_analysis(output_base="output")` — adds exponential analysis, performance plots, computation-time tracking
 - `run_organized_analysis(output_base="output")` — organized outputs, feasibility report, comprehensive data exports (recommended)
 
+All three workflows reuse the snakes produced by
+`generate_snakes_all_dimensions()` and validate each stored sequence directly,
+without starting a second search. Dimensions 9-13 use the stored known snakes,
+and dimensions 14-16 reuse the 13D snake embedded as a lower bound.
+
 **Usage**:
 ```python
 from snake_in_box.analysis.workflows import run_organized_analysis

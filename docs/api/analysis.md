@@ -4,7 +4,7 @@ The `analysis` module provides comprehensive analysis tools for snake-in-the-box
 
 ## Functions
 
-### `analyze_single_dimension(dimension: int, use_known: bool = True, memory_limit_gb: float = 2.0, verbose: bool = False) -> Dict`
+### `analyze_single_dimension(dimension: int, use_known: bool = True, memory_limit_gb: float = 2.0, verbose: bool = False, timeout_hours: float = None) -> Dict`
 
 Analyze a single dimension, using known snakes when available or running search.
 
@@ -13,6 +13,7 @@ Analyze a single dimension, using known snakes when available or running search.
 - `use_known` (bool, optional): Use known snake if available (default: True)
 - `memory_limit_gb` (float, optional): Memory limit for search (default: 2.0)
 - `verbose` (bool, optional): Print progress (default: False)
+- `timeout_hours` (float, optional): Maximum search time in hours (default: None, no timeout)
 
 **Returns:**
 - `Dict`: Analysis result containing:
