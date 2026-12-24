@@ -18,7 +18,7 @@ KNOWN_RECORDS = {
     6: 26,   # Optimal
     7: 50,   # Ace (2025)
     8: 97,   # Ace (2025)
-    9: 188,  # Wynn (2012)
+    9: 190,  # Wynn (2012)
     10: 373, # Ace (2025)
     11: 732, # Ace (2025) - new lower bound
     12: 1439,# Ace (2025) - new lower bound

@@ -50,6 +50,14 @@ class TestKnownSnakes(unittest.TestCase):
                 self.assertIsNotNone(record)
                 self.assertGreater(record, 0)
 
+    def test_known_record_matches_stored_snake(self):
+        """Stored 9-13D snakes agree with KNOWN_RECORDS."""
+        self.assertEqual(get_known_record(9), 190)
+        for dim in range(9, 14):
+            snake = get_known_snake(dim)
+            self.assertIsNotNone(snake)
+            self.assertEqual(len(snake), KNOWN_RECORDS[dim], f"dim {dim}")
+
 
 if __name__ == '__main__':
     unittest.main()

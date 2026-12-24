@@ -8,19 +8,24 @@ from snake_in_box.benchmarks.generation import (
     get_snake_for_dimension,
 )
 from snake_in_box.core.snake_node import SnakeNode
+from snake_in_box.core.validation import validate_transition_sequence
 
 
 class TestGeneration(unittest.TestCase):
     """Test cases for pattern-based snake generation."""
 
     def test_generate_simple_snake_small_dimensions(self):
-        """Dims 1-6 produce SnakeNodes with one edge per transition."""
-        expected_lengths = {1: 1, 2: 3, 3: 4, 4: 7, 5: 12, 6: 21}
+        """Dims 1-6 produce valid SnakeNodes with one edge per transition."""
+        expected_lengths = {1: 1, 2: 2, 3: 4, 4: 7, 5: 13, 6: 26}
         for dim, expected in expected_lengths.items():
             node = generate_simple_snake(dim)
             self.assertIsInstance(node, SnakeNode)
             self.assertEqual(node.dimension, dim)
             self.assertEqual(node.get_length(), expected)
+            is_valid, message = validate_transition_sequence(
+                node.transition_sequence, dim
+            )
+            self.assertTrue(is_valid, f"dim {dim}: {message}")
 
     def test_generate_simple_snake_rejects_unpatterned_dimension(self):
         """Dimensions beyond the pattern table return None."""
@@ -37,11 +42,25 @@ class TestGeneration(unittest.TestCase):
             self.assertEqual(node.get_length(), expected)
 
     def test_get_snake_for_dimension_constructed_dimensions(self):
-        """Every dimension 1-13 yields a snake (generated or known)."""
+        """Every dimension 1-13 yields a valid snake (generated or known)."""
         for dim in range(1, 14):
             node = get_snake_for_dimension(dim)
             self.assertIsInstance(node, SnakeNode, f"dim {dim} returned None")
             self.assertGreater(node.get_length(), 0)
+            is_valid, message = validate_transition_sequence(
+                node.transition_sequence, dim
+            )
+            self.assertTrue(is_valid, f"dim {dim} is invalid: {message}")
+
+    def test_generated_dimensions_2_and_4_through_8_are_valid(self):
+        """Generated baselines for dims 2 and 4-8 are induced paths."""
+        for dim in (2, 4, 5, 6, 7, 8):
+            node = get_snake_for_dimension(dim)
+            self.assertIsInstance(node, SnakeNode, f"dim {dim} returned None")
+            is_valid, message = validate_transition_sequence(
+                node.transition_sequence, dim
+            )
+            self.assertTrue(is_valid, f"dim {dim} is invalid: {message}")
 
     def test_get_snake_for_dimension_beyond_records(self):
         """Dims without records or patterns return None."""

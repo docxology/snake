@@ -32,7 +32,8 @@ def prime_search(
     lower_dimension_snake: List[int],
     target_dimension: int,
     memory_limit_gb: float = 18.0,
-    verbose: bool = True
+    verbose: bool = True,
+    deadline: Optional[float] = None
 ) -> Optional[List[int]]:
     """Extend a snake from dimension n to dimension n+1 or higher.
     
@@ -49,6 +50,9 @@ def prime_search(
         Maximum memory in gigabytes (default: 18)
     verbose : bool, optional
         Print progress (default: True)
+    deadline : float, optional
+        Absolute ``time.time()`` deadline. When reached, the search stops and
+        returns the best snake found so far (default: None, no deadline).
     
     Returns
     -------
@@ -71,6 +75,10 @@ def prime_search(
         return current_snake
     
     while current_dim < target_dimension:
+        if deadline is not None and time.time() >= deadline:
+            if verbose:
+                print(f"Timeout reached, returning snake of length {len(current_snake)}")
+            return current_snake
         if verbose:
             print(f"Extending from dimension {current_dim} to {current_dim + 1}")
         
@@ -101,7 +109,8 @@ def prime_search(
             memory_limit_gb=search_memory if current_dim + 1 >= 14 else memory_limit_gb,
             max_levels=max_levels,
             min_extension=min_extension,
-            verbose=verbose
+            verbose=verbose,
+            deadline=deadline
         )
         
         if extended_snake_node is None:
@@ -135,7 +144,8 @@ def pruned_bfs_search_from_seed(
     memory_limit_gb: float = 18.0,
     max_levels: int = 50000,
     min_extension: int = 1,
-    verbose: bool = True
+    verbose: bool = True,
+    deadline: Optional[float] = None
 ) -> Optional[SnakeNode]:
     """Modified BFS that starts from a seed snake instead of origin.
     
@@ -158,6 +168,9 @@ def pruned_bfs_search_from_seed(
         Minimum extension required (default: 1)
     verbose : bool, optional
         Print progress (default: True)
+    deadline : float, optional
+        Absolute ``time.time()`` deadline. When reached, the search stops and
+        returns the best snake found so far (default: None, no deadline).
     """
     if seed_node.dimension != dimension:
         raise ValueError(
@@ -303,10 +316,14 @@ def pruned_bfs_search_from_seed(
         print(f"Target: extend to at least length {target_length}")
     
     while current_level and level_count < max_levels:
+        if deadline is not None and time.time() >= deadline:
+            break
         next_level: List[SnakeNode] = []
         
         # Generate all children for current level
         for node in current_level:
+            if deadline is not None and time.time() >= deadline:
+                break
             from ..utils.canonical import get_legal_next_dimensions
             from .bfs_pruned import is_valid_extension
             
@@ -477,6 +494,7 @@ def pruned_bfs_search_from_seed(
             break
     
     total_time = time.time() - start_time
+    timed_out = bool(deadline is not None and time.time() >= deadline)
     
     # Only return if we actually extended
     if best_snake and max_length > seed_length:
@@ -486,7 +504,8 @@ def pruned_bfs_search_from_seed(
                 'level_count': level_count,
                 'nodes_explored': total_nodes_explored,
                 'from_seed': True,
-                'extension': max_length - seed_length
+                'extension': max_length - seed_length,
+                'timed_out': timed_out
             }
         
         if verbose:

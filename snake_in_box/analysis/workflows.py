@@ -29,7 +29,12 @@ from snake_in_box.analysis.reporting import (
     generate_performance_report,
 )
 from snake_in_box.benchmarks.generation import get_snake_for_dimension
-from snake_in_box.benchmarks.known_snakes import KNOWN_RECORDS, get_known_snake
+from snake_in_box.benchmarks.known_snakes import (
+    KNOWN_RECORDS,
+    get_known_record,
+    get_known_snake,
+)
+from snake_in_box.core.validation import validate_transition_sequence
 from snake_in_box.search import pruned_bfs_search
 from snake_in_box.utils.export import export_analysis_data
 from snake_in_box.utils.graphical_abstract import generate_16d_panel
@@ -47,6 +52,54 @@ from snake_in_box.utils.visualize_advanced import (
 )
 
 
+def _method_for_dimension(dimension: int) -> str:
+    """Classify how a generated snake for a dimension was obtained."""
+    if dimension >= 14:
+        return "lower_bound"
+    if 9 <= dimension <= 13:
+        return "known"
+    return "generated"
+
+
+def _build_result_from_node(
+    dimension: int,
+    node,
+    method: str,
+    computation_time_seconds: float = 0.0,
+) -> dict:
+    """Build a validated analysis result from a single snake node.
+
+    Validation metadata is derived from the exact transition sequence stored
+    in the result, so reports cannot pair one snake with another snake's
+    validity judgment.
+    """
+    transition_sequence = node.transition_sequence
+    length = node.get_length()
+    is_valid, validation_message = validate_transition_sequence(
+        transition_sequence, dimension
+    )
+    known_record = get_known_record(dimension)
+    matches_known = bool(
+        is_valid and known_record is not None and length >= known_record
+    )
+    return {
+        "dimension": dimension,
+        "snake_node": node,
+        "transition_sequence": transition_sequence,
+        "length": length,
+        "is_valid": is_valid,
+        "validation_message": validation_message,
+        "known_record": known_record,
+        "matches_known": matches_known,
+        "search_time": computation_time_seconds,
+        "computation_time_seconds": computation_time_seconds,
+        "computation_time_hours": computation_time_seconds / 3600.0,
+        "method": method,
+        "timed_out": False,
+        "metadata": {},
+    }
+
+
 def run_basic_analysis(output_base: str = "output") -> None:
     """Run basic analysis for dimensions 1-16 (reports + visualizations)."""
     os.makedirs(f"{output_base}/reports", exist_ok=True)
@@ -55,24 +108,18 @@ def run_basic_analysis(output_base: str = "output") -> None:
     os.makedirs(f"{output_base}/data", exist_ok=True)
 
     print("Generating snakes for dimensions 1-16...")
-    snake_nodes = {}
-    for dim in range(1, 17):
-        node = get_snake_for_dimension(dim)
-        if node:
-            snake_nodes[dim] = node
-            print(f"  Dimension {dim}: Length {node.get_length()}")
+    snake_nodes, computation_times = generate_snakes_all_dimensions()
 
     print(f"\nAnalyzing {len(snake_nodes)} dimensions...")
-    results = {}
-    for dim in range(1, 17):
-        if dim in snake_nodes:
-            from snake_in_box.analysis.analyze_dimensions import analyze_single_dimension
-            result = analyze_single_dimension(dim, use_known=False, memory_limit_gb=0.5, verbose=False)
-            result['snake_node'] = snake_nodes[dim]
-            result['transition_sequence'] = snake_nodes[dim].transition_sequence
-            result['length'] = snake_nodes[dim].get_length()
-            result['method'] = 'generated'
-            results[dim] = result
+    results = {
+        dim: _build_result_from_node(
+            dim,
+            node,
+            _method_for_dimension(dim),
+            computation_times.get(dim, 0.0),
+        )
+        for dim, node in sorted(snake_nodes.items())
+    }
 
     print("Generating reports...")
     generate_analysis_report(results, f"{output_base}/reports/analysis_report.md", format="markdown")
@@ -270,18 +317,15 @@ def run_full_analysis(output_base: str = "output") -> None:
 
     # Step 2: Analyze with proper time tracking
     print("\nAnalyzing dimensions...")
-    results = {}
-    for N in range(1, 17):
-        if N in snake_nodes:
-            from snake_in_box.analysis.analyze_dimensions import analyze_single_dimension
-            result = analyze_single_dimension(N, use_known=True, memory_limit_gb=18.0, verbose=False)
-            # Ensure we use the calculated snake and times
-            result['snake_node'] = snake_nodes[N]
-            result['transition_sequence'] = snake_nodes[N].transition_sequence
-            result['length'] = snake_nodes[N].get_length()
-            result['computation_time_seconds'] = computation_times.get(N, 0.0)
-            result['computation_time_hours'] = computation_times.get(N, 0.0) / 3600.0
-            results[N] = result
+    results = {
+        N: _build_result_from_node(
+            N,
+            snake_nodes[N],
+            _method_for_dimension(N),
+            computation_times.get(N, 0.0),
+        )
+        for N in sorted(snake_nodes)
+    }
 
     # Step 3: Generate reports
     print("\nGenerating reports...")
@@ -402,16 +446,7 @@ def run_organized_analysis(output_base: str = "output") -> None:
 
     # Step 1: Generate/retrieve snakes
     print("Step 1: Generating/retrieving snakes for dimensions 1-16...")
-    snake_nodes = {}
-
-    for dim in range(1, 17):
-        print(f"  Dimension {dim}...", end=" ")
-        node = get_snake_for_dimension(dim)
-        if node:
-            snake_nodes[dim] = node
-            print(f"✓ (Length: {node.get_length()})")
-        else:
-            print("✗")
+    snake_nodes, computation_times = generate_snakes_all_dimensions()
 
     print(f"\n  Generated {len(snake_nodes)} snakes")
 
@@ -419,21 +454,15 @@ def run_organized_analysis(output_base: str = "output") -> None:
     print("\n" + "="*70)
     print("Step 2: Analyzing dimensions...")
 
-    results = {}
-    for dim in range(1, 17):
-        if dim in snake_nodes:
-            from snake_in_box.analysis.analyze_dimensions import analyze_single_dimension
-            result = analyze_single_dimension(
-                dim,
-                use_known=False,
-                memory_limit_gb=0.5,
-                verbose=False
-            )
-            result['snake_node'] = snake_nodes[dim]
-            result['transition_sequence'] = snake_nodes[dim].transition_sequence
-            result['length'] = snake_nodes[dim].get_length()
-            result['method'] = 'generated'
-            results[dim] = result
+    results = {
+        dim: _build_result_from_node(
+            dim,
+            node,
+            _method_for_dimension(dim),
+            computation_times.get(dim, 0.0),
+        )
+        for dim, node in sorted(snake_nodes.items())
+    }
 
     # Step 3: Generate reports (in output/reports/)
     print("\n" + "="*70)

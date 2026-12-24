@@ -4,6 +4,7 @@ from typing import Dict, List, Optional
 from ..core.transitions import parse_hex_transition_string, transition_to_vertex
 
 # Known record lengths from Ace (2025) and literature
+# Dimension 9 uses the best-known length-190 Wynn snake rather than Ace's 188.
 KNOWN_RECORDS: Dict[int, int] = {
     3: 4,    # Optimal (exhaustive search)
     4: 7,    # Optimal
@@ -11,7 +12,7 @@ KNOWN_RECORDS: Dict[int, int] = {
     6: 26,   # Optimal
     7: 50,   # From Ace (2025) Table 1
     8: 97,   # From Ace (2025) Table 1
-    9: 188,  # From Ace (2025) Table 1 (Wynn's snake)
+    9: 190,  # Wynn's length-190 snake (best known)
     10: 373, # From Ace (2025) Table 1
     11: 732, # From Ace (2025) - new lower bound
     12: 1439, # From Ace (2025) - new lower bound

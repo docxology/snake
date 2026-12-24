@@ -17,7 +17,7 @@ snake-in-the-box search to dimensions 14-16 and beyond.
 | 6 | ✅ | 26 | Known (Literature) |
 | 7 | ✅ | 50 | Known (Literature) |
 | 8 | ✅ | 97 | Known (Literature) |
-| 9 | ✅ | 188 | Known (Ace 2025) |
+| 9 | ✅ | 190 | Known (Ace 2025) |
 | 10 | ✅ | 373 | Known (Ace 2025) |
 | 11 | ✅ | 732 | Known (Ace 2025) |
 | 12 | ✅ | 1439 | Known (Ace 2025) |

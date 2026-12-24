@@ -1,12 +1,12 @@
 {
-  "total_dimensions": 13,
-  "valid_snakes": 13,
+  "total_dimensions": 16,
+  "valid_snakes": 16,
   "invalid_snakes": 0,
-  "from_known": 0,
+  "from_known": 5,
   "from_search": 0,
   "from_priming": 0,
-  "total_length": 5700,
-  "average_length": 438.46153846153845,
-  "total_time_seconds": 0.20282626152038574,
-  "total_time_hours": 5.6340628200107153e-05
+  "total_length": 14255,
+  "average_length": 890.9375,
+  "total_time_seconds": 0.085662841796875,
+  "total_time_hours": 2.3795233832465277e-05
 }

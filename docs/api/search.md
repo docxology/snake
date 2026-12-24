@@ -4,7 +4,7 @@ The `search` module implements the heuristically-pruned breadth-first search alg
 
 ## Functions
 
-### `pruned_bfs_search(dimension: int, memory_limit_gb: float = 18.0, verbose: bool = True) -> Optional[SnakeNode]`
+### `pruned_bfs_search(dimension: int, memory_limit_gb: float = 18.0, verbose: bool = True, deadline: Optional[float] = None) -> Optional[SnakeNode]`
 
 Execute heuristically-pruned breadth-first search for snake-in-the-box.
 
@@ -14,6 +14,7 @@ The search follows the frontier expansion and pruning strategy described by Ace 
 - `dimension` (int): Dimension of hypercube to search (n in Q_n)
 - `memory_limit_gb` (float, optional): Estimated frontier budget in gigabytes (default: 18.0)
 - `verbose` (bool, optional): Print progress information (default: True)
+- `deadline` (float, optional): Absolute `time.time()` deadline; search stops and returns the best snake found so far (default: None)
 
 **Returns:**
 - `Optional[SnakeNode]`: Best snake found, or None if search fails
@@ -26,7 +27,7 @@ if result:
     print(f"Found snake of length {result.get_length()}")
 ```
 
-### `prime_search(lower_dimension_snake: List[int], target_dimension: int, memory_limit_gb: float = 18.0, verbose: bool = True) -> Optional[List[int]]`
+### `prime_search(lower_dimension_snake: List[int], target_dimension: int, memory_limit_gb: float = 18.0, verbose: bool = True, deadline: Optional[float] = None) -> Optional[List[int]]`
 
 Extend a snake from dimension n to dimension n+1 or higher using priming strategy.
 
@@ -35,6 +36,7 @@ Extend a snake from dimension n to dimension n+1 or higher using priming strateg
 - `target_dimension` (int): Target dimension to extend to
 - `memory_limit_gb` (float, optional): Estimated frontier budget in gigabytes (default: 18.0)
 - `verbose` (bool, optional): Print progress (default: True)
+- `deadline` (float, optional): Absolute `time.time()` deadline; search stops and returns the best snake found so far (default: None)
 
 **Returns:**
 - `Optional[List[int]]`: Extended snake transition sequence, or None if search fails
