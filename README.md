@@ -8,4 +8,4 @@ implements the pruned breadth-first search strategy described by Thomas E. Ace.
 - [Build the methods manuscript](docs/manuscript/README.md) from a fresh search and retained path data.
 - [Read the reference publication](docs/reference/ace-2025.pdf) by Thomas E. Ace. [Zenodo](https://doi.org/10.5281/zenodo.17538015)
 
-Requires Python 3.11 or newer. Licensed under the [MIT License](LICENSE).
+Requires Python 3.11+; CI and the local `.python-version` pin exercise 3.11. Licensed under the [MIT License](LICENSE).

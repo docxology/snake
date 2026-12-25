@@ -24,7 +24,7 @@ This approach was used to discover all record-breaking snakes in dimensions 11-1
 ### Example: Extending 9D to 10D
 
 ```python
-# Get known 9D snake (length 188 from Wynn 2012)
+# Get known 9D snake (length 190 from Wynn 2012)
 snake_9d = get_known_snake(9)
 
 # Extend to 10D
@@ -92,7 +92,7 @@ This allows finding extension points even if the full seed is stuck.
 
 All record-breaking snakes for dimensions 11-13 were found using priming:
 
-- **Dimension 9**: Length 188 (Wynn 2012) - used as seed
+- **Dimension 9**: Length 190 (Wynn 2012) - used as seed
 - **Dimension 10**: Length 373 - extended from 9D
 - **Dimension 11**: Length 732 - extended from 10D
 - **Dimension 12**: Length 1439 - extended from 11D

@@ -137,12 +137,16 @@ def run_basic_analysis(output_base: str = "output") -> None:
         if dim in snake_nodes:
             try:
                 fig = visualize_snake_auto(snake_nodes[dim], show_plot=False)
-                if fig:
-                    fig.savefig(f"{output_base}/visualizations/dimension_{dim:02d}.png", dpi=150, bbox_inches='tight')
-                    import matplotlib.pyplot as plt
-                    plt.close(fig)
-            except Exception:
-                pass
+            except ImportError:
+                print(
+                    "Skipping per-dimension visualizations: "
+                    "matplotlib is not installed"
+                )
+                break
+            if fig:
+                fig.savefig(f"{output_base}/visualizations/dimension_{dim:02d}.png", dpi=150, bbox_inches='tight')
+                import matplotlib.pyplot as plt
+                plt.close(fig)
 
     print("Saving data...")
     import json
@@ -353,13 +357,16 @@ def run_full_analysis(output_base: str = "output") -> None:
         if dim in snake_nodes:
             try:
                 fig = visualize_snake_auto(snake_nodes[dim], show_plot=False)
-                if fig:
-                    fig.savefig(f"{output_base}/visualizations/dimension_{dim:02d}.png", dpi=150, bbox_inches='tight')
-                    import matplotlib.pyplot as plt
-                    plt.close(fig)
-                    generated += 1
-            except Exception:
-                pass
+            except ImportError:
+                print(
+                    "  Skipping visualizations: matplotlib is not installed"
+                )
+                break
+            if fig:
+                fig.savefig(f"{output_base}/visualizations/dimension_{dim:02d}.png", dpi=150, bbox_inches='tight')
+                import matplotlib.pyplot as plt
+                plt.close(fig)
+                generated += 1
     print(f"  Generated {generated} visualizations")
 
     # Step 6: Create performance plots
@@ -506,8 +513,8 @@ def run_organized_analysis(output_base: str = "output") -> None:
                 dpi=300
             )
             print(f"  Generated: {output_base}/graphical_abstracts/graphical_abstract_16d.png")
-    except Exception as e:
-        print(f"  Error: {e}")
+    except ImportError:
+        print("  Skipping graphical abstract: matplotlib is not installed")
 
     # Step 5: Generate individual visualizations (in output/visualizations/)
     print("\n" + "="*70)
@@ -519,59 +526,62 @@ def run_organized_analysis(output_base: str = "output") -> None:
             try:
                 # Standard visualization
                 fig = visualize_snake_auto(snake_nodes[dim], show_plot=False)
+            except ImportError:
+                print(
+                    "  Skipping visualizations: matplotlib is not installed"
+                )
+                break
+            if fig:
+                fig.savefig(
+                    f"{output_base}/visualizations/dimension_{dim:02d}.png",
+                    dpi=150,
+                    bbox_inches='tight'
+                )
+                import matplotlib.pyplot as plt
+                plt.close(fig)
+                generated += 1
+
+            # Additional visualizations for dimensions >= 4
+            if dim >= 4:
+                try:
+                    fig = visualize_snake_heatmap(snake_nodes[dim], show_plot=False)
+                except ImportError:
+                    fig = None
                 if fig:
                     fig.savefig(
-                        f"{output_base}/visualizations/dimension_{dim:02d}.png",
+                        f"{output_base}/visualizations/dimension_{dim:02d}_heatmap.png",
                         dpi=150,
                         bbox_inches='tight'
                     )
                     import matplotlib.pyplot as plt
                     plt.close(fig)
-                    generated += 1
 
-                # Additional visualizations for dimensions >= 4
-                if dim >= 4:
-                    # Heatmap
-                    try:
-                        fig = visualize_snake_heatmap(snake_nodes[dim], show_plot=False)
-                        if fig:
-                            fig.savefig(
-                                f"{output_base}/visualizations/dimension_{dim:02d}_heatmap.png",
-                                dpi=150,
-                                bbox_inches='tight'
-                            )
-                            plt.close(fig)
-                    except Exception:
-                        pass
-
-                    # 3D projection
-                    try:
-                        fig = visualize_snake_3d_projection(snake_nodes[dim], show_plot=False)
-                        if fig:
-                            fig.savefig(
-                                f"{output_base}/visualizations/dimension_{dim:02d}_3d.png",
-                                dpi=150,
-                                bbox_inches='tight'
-                            )
-                            plt.close(fig)
-                    except Exception:
-                        pass
-
-                # Transition matrix for all dimensions
                 try:
-                    fig = visualize_snake_transition_matrix(snake_nodes[dim], show_plot=False)
-                    if fig:
-                        fig.savefig(
-                            f"{output_base}/visualizations/dimension_{dim:02d}_transitions.png",
-                            dpi=150,
-                            bbox_inches='tight'
-                        )
-                        plt.close(fig)
-                except Exception:
-                    pass
+                    fig = visualize_snake_3d_projection(snake_nodes[dim], show_plot=False)
+                except ImportError:
+                    fig = None
+                if fig:
+                    fig.savefig(
+                        f"{output_base}/visualizations/dimension_{dim:02d}_3d.png",
+                        dpi=150,
+                        bbox_inches='tight'
+                    )
+                    import matplotlib.pyplot as plt
+                    plt.close(fig)
 
-            except Exception as e:
-                print(f"  Error visualizing dimension {dim}: {e}")
+            # Transition matrix for all dimensions
+            try:
+                fig = visualize_snake_transition_matrix(snake_nodes[dim], show_plot=False)
+            except ImportError:
+                fig = None
+            if fig:
+                fig.savefig(
+                    f"{output_base}/visualizations/dimension_{dim:02d}_transitions.png",
+                    dpi=150,
+                    bbox_inches='tight'
+                )
+                import matplotlib.pyplot as plt
+                plt.close(fig)
 
     print(f"  Generated {generated} standard visualizations + additional views in {output_base}/visualizations/")
 

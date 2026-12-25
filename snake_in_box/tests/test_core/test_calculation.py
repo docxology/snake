@@ -2,7 +2,9 @@
 
 import time
 import unittest
+from unittest import mock
 
+from snake_in_box.analysis.analyze_dimensions import analyze_single_dimension
 from snake_in_box.core.calculation import calculate_snake_for_dimension
 from snake_in_box.search.bfs_pruned import pruned_bfs_search
 from snake_in_box.search.priming import prime_search
@@ -74,6 +76,54 @@ class TestTimeout(unittest.TestCase):
         self.assertIn("timed_out", result)
         if result["snake_node"] is not None:
             self.assertTrue(result["timed_out"])
+
+
+class TestGeneratedReuse(unittest.TestCase):
+    """Dimensions 1-8 must be served from verified generation, not search."""
+
+    def test_small_dimensions_use_generated_snakes_without_search(self):
+        def fail_search(*args, **kwargs):
+            raise AssertionError("generated dimensions must not start a search")
+
+        with mock.patch(
+            "snake_in_box.core.calculation.pruned_bfs_search", fail_search
+        ), mock.patch(
+            "snake_in_box.core.calculation.prime_search", fail_search
+        ):
+            for dim in range(1, 9):
+                start = time.time()
+                result = calculate_snake_for_dimension(
+                    dim, use_known=True, verbose=False
+                )
+                elapsed = time.time() - start
+
+                self.assertLess(elapsed, 1.0, f"dim {dim} was slow")
+                self.assertEqual(result["method"], "generated")
+                self.assertTrue(result["is_valid"], f"dim {dim} invalid")
+                self.assertGreater(result["length"], 0)
+                self.assertEqual(
+                    result["metadata"].get("source"), "verified_generation"
+                )
+                self.assertEqual(
+                    result["metadata"].get("generated_length"),
+                    result["length"],
+                )
+
+    def test_analyze_single_dimension_uses_generated_snake(self):
+        def fail_search(*args, **kwargs):
+            raise AssertionError("dimension 7 must not start a search")
+
+        with mock.patch(
+            "snake_in_box.core.calculation.pruned_bfs_search", fail_search
+        ):
+            start = time.time()
+            result = analyze_single_dimension(7, use_known=True, verbose=False)
+            elapsed = time.time() - start
+
+        self.assertLess(elapsed, 1.0)
+        self.assertTrue(result["is_valid"])
+        self.assertEqual(result["method"], "generated")
+        self.assertEqual(result["length"], 26)
 
 
 if __name__ == "__main__":

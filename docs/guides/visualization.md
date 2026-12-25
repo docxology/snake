@@ -31,11 +31,11 @@ if result:
 For dimensions 4+, automatic visualization uses projection methods:
 
 ```python
-from snake_in_box import get_known_snake, SnakeNode, visualize_snake_auto
+from snake_in_box import visualize_snake_auto
+from snake_in_box.benchmarks.generation import get_snake_for_dimension
 
-# Get known snake for dimension 7
-transitions = get_known_snake(7)
-node = SnakeNode(transitions, dimension=7)
+# Verified generated snake for dimension 7
+node = get_snake_for_dimension(7)
 
 # Visualize with automatic projection
 visualize_snake_auto(node, show_plot=True)
@@ -43,17 +43,21 @@ visualize_snake_auto(node, show_plot=True)
 
 ## Graphical Abstract Panel
 
-Generate a 4x4 panel showing all dimensions 1-16:
+Generate a 4x4 panel showing dimensions 1-16. Dimensions 1-8 are generated
+from the verified patterns and dimensions 9-13 use the stored known snakes;
+panels for dimensions 14-16 are shown as empty until lower-bound snakes are
+supplied.
 
 ```python
-from snake_in_box import get_known_snake, SnakeNode, generate_16d_panel
+from snake_in_box import generate_16d_panel
+from snake_in_box.benchmarks.generation import get_snake_for_dimension
 
-# Collect snakes for dimensions 1-13
+# Collect snakes for dimensions 1-13 (generated 1-8, known 9-13)
 snake_nodes = {}
 for dim in range(1, 14):
-    transitions = get_known_snake(dim)
-    if transitions:
-        snake_nodes[dim] = SnakeNode(transitions, dim)
+    node = get_snake_for_dimension(dim)
+    if node:
+        snake_nodes[dim] = node
 
 # Generate panel
 generate_16d_panel(
@@ -71,11 +75,11 @@ generate_16d_panel(
 Visualize bit patterns as a heatmap:
 
 ```python
+from snake_in_box.benchmarks.generation import get_snake_for_dimension
 from snake_in_box.utils import visualize_snake_heatmap
 
-result = pruned_bfs_search(dimension=7)
-if result:
-    visualize_snake_heatmap(result, show_plot=True)
+node = get_snake_for_dimension(7)
+visualize_snake_heatmap(node, show_plot=True)
 ```
 
 ### 3D Projection
@@ -83,11 +87,11 @@ if result:
 For high dimensions (4+), use 3D PCA projection:
 
 ```python
+from snake_in_box.benchmarks.generation import get_snake_for_dimension
 from snake_in_box.utils import visualize_snake_3d_projection
 
-result = pruned_bfs_search(dimension=7)
-if result:
-    visualize_snake_3d_projection(result, show_plot=True)
+node = get_snake_for_dimension(7)
+visualize_snake_3d_projection(node, show_plot=True)
 ```
 
 ### Transition Matrix
@@ -95,11 +99,11 @@ if result:
 Visualize dimension usage over the sequence:
 
 ```python
+from snake_in_box.benchmarks.generation import get_snake_for_dimension
 from snake_in_box.utils import visualize_snake_transition_matrix
 
-result = pruned_bfs_search(dimension=7)
-if result:
-    visualize_snake_transition_matrix(result, show_plot=True)
+node = get_snake_for_dimension(7)
+visualize_snake_transition_matrix(node, show_plot=True)
 ```
 
 ## Custom Visualization
@@ -107,6 +111,7 @@ if result:
 Access visualization functions directly for custom plots:
 
 ```python
+from snake_in_box import SnakeNode
 from snake_in_box.utils.visualize_advanced import (
     visualize_snake_1d,
     visualize_snake_2d,
@@ -136,7 +141,10 @@ visualize_snake_nd(node_4d, method='pca')
 For high dimensions, choose projection method:
 
 ```python
+from snake_in_box.benchmarks.generation import get_snake_for_dimension
 from snake_in_box.utils.visualize_advanced import visualize_snake_nd
+
+node = get_snake_for_dimension(9)
 
 # PCA projection
 visualize_snake_nd(node, method='pca')
@@ -145,7 +153,7 @@ visualize_snake_nd(node, method='pca')
 visualize_snake_nd(node, method='pairwise')
 
 # Force-directed layout
-visualize_snake_nd(node, method='force_directed')
+visualize_snake_nd(node, method='force')
 
 # Hypercube unfolding
 visualize_snake_nd(node, method='unfolding')
@@ -157,14 +165,14 @@ Save visualizations to files:
 
 ```python
 from snake_in_box import visualize_snake_auto
+from snake_in_box.benchmarks.generation import get_snake_for_dimension
 import matplotlib.pyplot as plt
 
-result = pruned_bfs_search(dimension=3)
-if result:
-    fig = visualize_snake_auto(result, show_plot=False)
-    if fig:
-        fig.savefig("snake_3d.png", dpi=300, bbox_inches='tight')
-        plt.close(fig)
+node = get_snake_for_dimension(3)
+fig = visualize_snake_auto(node, show_plot=False)
+if fig:
+    fig.savefig("snake_3d.png", dpi=300, bbox_inches='tight')
+    plt.close(fig)
 ```
 
 ## Color Schemes
