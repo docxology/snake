@@ -48,7 +48,7 @@ snake_9d = get_known_snake(9)
 snake_10d = prime_search(snake_9d, target_dimension=10)
 ```
 
-### `pruned_bfs_search_from_seed(seed_node: SnakeNode, dimension: int, memory_limit_gb: float = 18.0, max_levels: int = 10000, verbose: bool = True) -> Optional[SnakeNode]`
+### `pruned_bfs_search_from_seed(seed_node: SnakeNode, dimension: int, memory_limit_gb: float = 18.0, max_levels: int = 50000, min_extension: int = 1, verbose: bool = True, deadline: Optional[float] = None) -> Optional[SnakeNode]`
 
 Modified BFS that starts from a seed snake instead of origin.
 
@@ -56,8 +56,10 @@ Modified BFS that starts from a seed snake instead of origin.
 - `seed_node` (SnakeNode): Seed snake node to start from
 - `dimension` (int): Target dimension
 - `memory_limit_gb` (float, optional): Estimated frontier budget in gigabytes (default: 18.0)
-- `max_levels` (int, optional): Maximum levels to search (default: 10000)
+- `max_levels` (int, optional): Maximum levels to search (default: 50000)
+- `min_extension` (int, optional): Minimum number of additional edges required (default: 1)
 - `verbose` (bool, optional): Print progress (default: True)
+- `deadline` (float, optional): Absolute `time.time()` deadline; search stops and returns the best snake found so far (default: None)
 
 **Returns:**
 - `Optional[SnakeNode]`: Best snake found, or None if search fails

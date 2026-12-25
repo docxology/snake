@@ -1,6 +1,7 @@
 """Graphical abstract generator for 4x4 panel visualization."""
 
 from typing import List, Optional, Dict, Tuple
+import warnings
 import numpy as np
 try:
     import matplotlib.pyplot as plt
@@ -133,11 +134,20 @@ def _plot_snake_in_panel(ax, snake_node: SnakeNode, dimension: int, color_scheme
         # High dimension: use PCA projection
         try:
             coords = pca_projection(vertices, dimension, n_components=2)
+        except Exception as exc:
+            warnings.warn(
+                f"PCA projection failed for dimension {dimension}: {exc}; "
+                "falling back to the first two dimensions",
+                RuntimeWarning,
+                stacklevel=2,
+            )
+            coords = None
+        if coords is not None:
             ax.plot(coords[:, 0], coords[:, 1],
                    color=color_scheme['snake_color'],
                    marker=color_scheme['snake_marker'],
                    linewidth=1.5, markersize=3, alpha=0.8)
-        except:
+        else:
             # Fallback: use first two dimensions
             x = [(v >> 0) & 1 for v in vertices]
             y = [(v >> 1) & 1 for v in vertices]
@@ -178,8 +188,12 @@ def generate_panel_from_sequences(
     for dim, seq in sequences.items():
         try:
             snake_nodes[dim] = SnakeNode(seq, dim)
-        except:
-            pass  # Skip invalid sequences
+        except ValueError as exc:
+            warnings.warn(
+                f"Skipping invalid transition sequence for dimension {dim}: {exc}",
+                RuntimeWarning,
+                stacklevel=2,
+            )
     
     return generate_16d_panel(snake_nodes, output_file, figsize, dpi)
 
@@ -216,8 +230,13 @@ def generate_panel_from_analysis_results(
         elif 'transition_sequence' in result:
             try:
                 snake_nodes[dim] = SnakeNode(result['transition_sequence'], dim)
-            except:
-                pass
+            except ValueError as exc:
+                warnings.warn(
+                    f"Skipping invalid transition sequence for dimension "
+                    f"{dim}: {exc}",
+                    RuntimeWarning,
+                    stacklevel=2,
+                )
     
     return generate_16d_panel(snake_nodes, output_file, figsize, dpi)
 

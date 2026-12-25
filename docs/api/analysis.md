@@ -6,7 +6,8 @@ The `analysis` module provides comprehensive analysis tools for snake-in-the-box
 
 ### `analyze_single_dimension(dimension: int, use_known: bool = True, memory_limit_gb: float = 2.0, verbose: bool = False, timeout_hours: float = None) -> Dict`
 
-Analyze a single dimension, using known snakes when available or running search.
+Analyze a single dimension, reusing stored known snakes (dimensions 9-13) or
+verified generated snakes (dimensions 1-8) before falling back to search.
 
 **Parameters:**
 - `dimension` (int): Dimension to analyze
@@ -26,7 +27,10 @@ Analyze a single dimension, using known snakes when available or running search.
   - `known_record`: int or None
   - `matches_known`: bool
   - `search_time`: float
-  - `method`: str ('known' or 'search')
+  - `method`: str — how the snake was obtained: `'known'` (stored known
+    sequence, dimensions 9-13), `'generated'` (verified generation table,
+    dimensions 1-8), `'search'` (pruned BFS), `'priming'` (extension from a
+    lower-dimensional seed), or `'failed'`
 
 **Example:**
 ```python

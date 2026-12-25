@@ -45,7 +45,7 @@ def calculate_snake_for_dimension(
         - snake_node: SnakeNode or None
         - computation_time_seconds: float
         - computation_time_hours: float
-        - method: str ('known', 'search', 'priming', 'failed')
+        - method: str ('known', 'generated', 'search', 'priming', 'failed')
         - dimension: int
         - length: int
         - is_valid: bool
@@ -97,6 +97,36 @@ def calculate_snake_for_dimension(
             except Exception as e:
                 if verbose:
                     print(f"Dimension {N}: Error creating known snake: {e}")
+
+    # Try the verified generated snake table for small dimensions without
+    # stored known sequences (1-8) before starting an unbounded search.
+    if use_known and 1 <= N <= 8:
+        from ..benchmarks.generation import get_snake_for_dimension
+
+        node = get_snake_for_dimension(N)
+        if node:
+            elapsed = time.time() - start_time
+            result['snake_node'] = node
+            result['computation_time_seconds'] = elapsed
+            result['computation_time_hours'] = elapsed / 3600.0
+            result['method'] = 'generated'
+            result['length'] = node.get_length()
+            result['is_valid'] = True
+            result['metadata'] = {
+                'source': 'verified_generation',
+                'generated_length': node.get_length(),
+                'known_record': get_known_record(N),
+                'matches_record': (
+                    get_known_record(N) is not None
+                    and node.get_length() >= get_known_record(N)
+                ),
+            }
+            if verbose:
+                print(
+                    f"Dimension {N}: Using generated snake "
+                    f"(length {result['length']})"
+                )
+            return result
 
     if _expired():
         elapsed = time.time() - start_time

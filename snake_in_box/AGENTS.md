@@ -69,7 +69,9 @@ snake_10d = prime_search(snake_9d, target_dimension=10)
 ### Analysis with Exponential Tracking
 ```python
 from snake_in_box.analysis import analyze_dimensions, generate_exponential_analysis_report
-results = analyze_dimensions(range(1, 17))
+# Dimensions 1-8 use verified generated snakes and 9-13 use stored known snakes.
+# Dimensions 14-16 require priming/search and are not included in this quick example.
+results = analyze_dimensions(range(1, 14))
 generate_exponential_analysis_report(results, "exponential_analysis.md")
 ```
 
