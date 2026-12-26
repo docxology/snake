@@ -50,7 +50,7 @@ Repository = "https://github.com/docxology/snake"
 include = ["snake_in_box*"]
 
 [tool.pytest.ini_options]
-testpaths = ["snake_in_box/tests"]
+testpaths = ["tests"]
 python_files = ["test_*.py"]
 python_classes = ["Test*"]
 python_functions = ["test_*"]

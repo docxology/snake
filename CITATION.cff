@@ -9,3 +9,5 @@ authors:
 repository-code: "https://github.com/docxology/snake"
 abstract: "Snake-in-the-Box solver in Python: heuristically pruned breadth-first search with bit-array vertex tracking and lower-dimension priming to find long induced paths in n-dimensional hypercubes, with path validation, a literature record table, retained sequences and 3D visualization."
 license: MIT
+version: "0.1.0"
+date-released: "2026-12-25"

@@ -27,7 +27,7 @@ Thin orchestrator front doors over the `snake_in_box` package.
 | `crack_high_dimensions_parallel.py` | `snake_in_box.search.crack` (`search_dimension`, `setup_logging`, config constants) | Same searches with one process per dimension |
 | `generate_snakes_for_all_dimensions.py` | `snake_in_box.benchmarks.generation.generate_all` | Baseline snakes for dims 1-16 |
 | `reorganize_outputs.py` | `snake_in_box.utils.outputs.reorganize_outputs` | Moves stray artifacts into `output/` subdirectories |
-| `run_tests.py` | `pytest snake_in_box/tests/` | Test-suite runner |
+| `run_tests.py` | `pytest tests/` | Test-suite runner |
 
 Gotcha: scripts write to the repository-root `output/` (canonical). Partial
 result duplicates may exist under `scripts/output/` — see its AGENTS.md; treat

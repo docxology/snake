@@ -1,0 +1,15 @@
+{
+  "@context": "https://schema.org/",
+  "@type": "SoftwareSourceCode",
+  "author": {
+    "@id": "https://orcid.org/0000-0001-6232-9096",
+    "@type": "Person",
+    "name": "Daniel Ari Friedman"
+  },
+  "codeRepository": "https://github.com/docxology/snake",
+  "datePublished": "2026-12-25",
+  "description": "Snake-in-the-Box solver with pruned breadth-first search, validation and visualization.",
+  "license": "MIT",
+  "name": "Snake-in-the-Box",
+  "version": "0.1.0"
+}

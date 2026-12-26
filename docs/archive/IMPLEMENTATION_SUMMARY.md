@@ -139,7 +139,7 @@ uv run --extra dev python snake_in_box/scripts/run_analysis.py --mode full
 
 ### Generate Test Outputs
 ```bash
-python3 snake_in_box/tests/generate_test_outputs.py
+python3 tests/generate_test_outputs.py
 ```
 
 ## Output Files
