@@ -1,13 +1,20 @@
-# Verification record — Snake-in-the-Box
+# Verification — Snake-in-the-Box
 
-## Local commands
+Run from a clean checkout with Python 3.11+:
 
 ```bash
-python -m pytest -q
+python -m pip install -e ".[dev]"
+MPLBACKEND=Agg python -m pytest -q
+MPLBACKEND=Agg python -m docs.reproduce
 ```
 
-## Expectations
+CI in `.github/workflows/ci.yml` installs the package with dev dependencies,
+runs the pytest suite, and verifies documentation evidence with
+`python -m docs.reproduce`.
 
-- Run the commands above on the exact commit under review.
-- Record exact commands and results in PR descriptions and [CHANGELOG.md](../CHANGELOG.md).
-- Keep documentation links valid and release metadata consistent across `pyproject.toml`/`package.json`, `CITATION.cff`, `CHANGELOG.md` and `codemeta.json`.
+| Surface | Verified by |
+| --- | --- |
+| Tests | `MPLBACKEND=Agg python -m pytest -q` |
+| Documentation evidence | `MPLBACKEND=Agg python -m docs.reproduce` |
+| Manuscript | `docs/manuscript/config.yaml` lists the six sections (all placeholder-free) |
+| Versioning | `0.1.0` across `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` |
