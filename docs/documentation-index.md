@@ -1,0 +1,70 @@
+# Documentation index
+
+Generated/curated index for `Snake-in-the-Box` documentation.
+
+| Document | Purpose |
+| --- | --- |
+| [`docs/AGENTS.md`](AGENTS.md) | Documentation source |
+| [`docs/README.md`](README.md) | Documentation source |
+| [`docs/algorithm/AGENTS.md`](algorithm/AGENTS.md) | Documentation source |
+| [`docs/algorithm/README.md`](algorithm/README.md) | Documentation source |
+| [`docs/algorithm/canonical-form.md`](algorithm/canonical-form.md) | Documentation source |
+| [`docs/algorithm/fitness-evaluation.md`](algorithm/fitness-evaluation.md) | Documentation source |
+| [`docs/algorithm/overview.md`](algorithm/overview.md) | Documentation source |
+| [`docs/algorithm/priming-strategy.md`](algorithm/priming-strategy.md) | Documentation source |
+| [`docs/algorithm/pruned-bfs.md`](algorithm/pruned-bfs.md) | Documentation source |
+| [`docs/api/AGENTS.md`](api/AGENTS.md) | Documentation source |
+| [`docs/api/README.md`](api/README.md) | Documentation source |
+| [`docs/api/analysis.md`](api/analysis.md) | Documentation source |
+| [`docs/api/benchmarks.md`](api/benchmarks.md) | Documentation source |
+| [`docs/api/core.md`](api/core.md) | Documentation source |
+| [`docs/api/index.md`](api/index.md) | Documentation source |
+| [`docs/api/search.md`](api/search.md) | Documentation source |
+| [`docs/api/utils.md`](api/utils.md) | Documentation source |
+| [`docs/architecture/AGENTS.md`](architecture/AGENTS.md) | Documentation source |
+| [`docs/architecture/README.md`](architecture/README.md) | Documentation source |
+| [`docs/architecture/data-structures.md`](architecture/data-structures.md) | Documentation source |
+| [`docs/architecture/memory-management.md`](architecture/memory-management.md) | Documentation source |
+| [`docs/architecture/module-dependencies.md`](architecture/module-dependencies.md) | Documentation source |
+| [`docs/architecture/package-structure.md`](architecture/package-structure.md) | Documentation source |
+| [`docs/archive/AGENTS.md`](archive/AGENTS.md) | Documentation source |
+| [`docs/archive/IMPLEMENTATION_SUMMARY.md`](archive/IMPLEMENTATION_SUMMARY.md) | Documentation source |
+| [`docs/archive/README.md`](archive/README.md) | Documentation source |
+| [`docs/archive/TEST_SUITE_REPORT.md`](archive/TEST_SUITE_REPORT.md) | Documentation source |
+| [`docs/archive/VERIFICATION_COMPLETE.md`](archive/VERIFICATION_COMPLETE.md) | Documentation source |
+| [`docs/archive/manuscript-status.md`](archive/manuscript-status.md) | Documentation source |
+| [`docs/archive/roadmap.md`](archive/roadmap.md) | Documentation source |
+| [`docs/archive/snake_plan.md`](archive/snake_plan.md) | Documentation source |
+| [`docs/diagrams/AGENTS.md`](diagrams/AGENTS.md) | Documentation source |
+| [`docs/diagrams/README.md`](diagrams/README.md) | Documentation source |
+| [`docs/diagrams/algorithm-flow.md`](diagrams/algorithm-flow.md) | Documentation source |
+| [`docs/diagrams/data-flow.md`](diagrams/data-flow.md) | Documentation source |
+| [`docs/diagrams/package-architecture.md`](diagrams/package-architecture.md) | Documentation source |
+| [`docs/diagrams/search-tree.md`](diagrams/search-tree.md) | Documentation source |
+| [`docs/getting-started.md`](getting-started.md) | Documentation source |
+| [`docs/guides/AGENTS.md`](guides/AGENTS.md) | Documentation source |
+| [`docs/guides/README.md`](guides/README.md) | Documentation source |
+| [`docs/guides/advanced-usage.md`](guides/advanced-usage.md) | Documentation source |
+| [`docs/guides/basic-usage.md`](guides/basic-usage.md) | Documentation source |
+| [`docs/guides/performance-tuning.md`](guides/performance-tuning.md) | Documentation source |
+| [`docs/guides/setup.md`](guides/setup.md) | Documentation source |
+| [`docs/guides/verification.md`](guides/verification.md) | Documentation source |
+| [`docs/guides/visualization.md`](guides/visualization.md) | Documentation source |
+| [`docs/index.md`](index.md) | Documentation source |
+| [`docs/manuscript/00_abstract.md`](manuscript/00_abstract.md) | Documentation source |
+| [`docs/manuscript/01_background.md`](manuscript/01_background.md) | Documentation source |
+| [`docs/manuscript/02_methods.md`](manuscript/02_methods.md) | Documentation source |
+| [`docs/manuscript/03_results.md`](manuscript/03_results.md) | Documentation source |
+| [`docs/manuscript/04_discussion.md`](manuscript/04_discussion.md) | Documentation source |
+| [`docs/manuscript/99_references.md`](manuscript/99_references.md) | Documentation source |
+| [`docs/manuscript/AGENTS.md`](manuscript/AGENTS.md) | Documentation source |
+| [`docs/manuscript/README.md`](manuscript/README.md) | Documentation source |
+| [`docs/reference/AGENTS.md`](reference/AGENTS.md) | Documentation source |
+| [`docs/reference/README.md`](reference/README.md) | Documentation source |
+| [`docs/reference/ace-2025-text.md`](reference/ace-2025-text.md) | Documentation source |
+| [`docs/theory/AGENTS.md`](theory/AGENTS.md) | Documentation source |
+| [`docs/theory/README.md`](theory/README.md) | Documentation source |
+| [`docs/theory/complexity-analysis.md`](theory/complexity-analysis.md) | Documentation source |
+| [`docs/theory/hamming-distance.md`](theory/hamming-distance.md) | Documentation source |
+| [`docs/theory/hypercube-graphs.md`](theory/hypercube-graphs.md) | Documentation source |
+| [`docs/theory/snake-constraints.md`](theory/snake-constraints.md) | Documentation source |

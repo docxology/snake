@@ -9,3 +9,11 @@ implements the pruned breadth-first search strategy described by Thomas E. Ace.
 - [Read the reference publication](docs/reference/ace-2025.pdf) by Thomas E. Ace. [Zenodo](https://doi.org/10.5281/zenodo.17538015)
 
 Requires Python 3.11+; CI and the local `.python-version` pin exercise 3.11. Licensed under the [MIT License](LICENSE).
+
+## Testing
+
+Run the test suite with the commands recorded in [docs/verification.md](docs/verification.md).
+
+## Citation
+
+See [CITATION.cff](CITATION.cff) for citation metadata.
