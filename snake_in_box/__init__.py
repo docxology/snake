@@ -3,7 +3,7 @@
 Implements heuristically-pruned breadth-first search from Ace (2025).
 """
 
-__version__ = "0.1.0"
+__version__ = "2026.12.29"
 
 from .core import (
     HypercubeBitmap,

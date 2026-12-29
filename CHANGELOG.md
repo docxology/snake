@@ -7,6 +7,12 @@ All notable changes to this project are documented here.
 ### Fixed
 - Allow imports, search and validation without Matplotlib on Python 3.11–3.13.
 
+## [2026.12.29] (planned)
+
+### Changed
+
+- Adopt calendar versions for development and preserve earlier release identifiers.
+
 ## [0.1.0] - 2026-12-25
 
 ### Added

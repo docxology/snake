@@ -17,4 +17,4 @@ runs the pytest suite, and verifies documentation evidence with
 | Tests | `MPLBACKEND=Agg python -m pytest -q` |
 | Documentation evidence | `MPLBACKEND=Agg python -m docs.reproduce` |
 | Manuscript | `docs/manuscript/config.yaml` lists the six sections (all placeholder-free) |
-| Versioning | `0.1.0` across `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` |
+| Versioning | `2026.12.29` across `pyproject.toml`, `CITATION.cff`, and `CHANGELOG.md` |
