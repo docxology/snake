@@ -11,5 +11,5 @@
   "description": "Snake-in-the-Box solver with pruned breadth-first search, validation and visualization.",
   "license": "MIT",
   "name": "Snake-in-the-Box",
-  "version": "0.1.0"
+  "version": "2026.12.29"
 }
