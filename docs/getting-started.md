@@ -10,9 +10,10 @@ python -m venv .venv
 python -m pip install -e '.[dev]'
 ```
 
-NumPy and SciPy are installed with the package. The `dev` extra includes pytest,
-Matplotlib, and the optional memory profiler. Use `.[visualization]` if you only need
-the plotting extra.
+For search and validation, `python -m pip install .` installs the package with
+NumPy and SciPy. The example below works without Matplotlib. Install
+`.[visualization]` for plotting or `.[dev]` for plotting, pytest and the optional
+memory profiler.
 
 ## Basic example
 
