@@ -1,5 +1,7 @@
 """Graphical abstract generator for 4x4 panel visualization."""
 
+from __future__ import annotations
+
 from typing import List, Optional, Dict, Tuple
 import warnings
 import numpy as np

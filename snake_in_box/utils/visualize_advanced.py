@@ -1,5 +1,7 @@
 """Visualization functions for dimensions 1-16."""
 
+from __future__ import annotations
+
 from typing import List, Optional, Tuple
 import numpy as np
 try:
