@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- Add a public repository manifest and a test that checks for accidental attribution or private file references.
+
 ### Fixed
 - Allow imports, search and validation without Matplotlib on Python 3.11–3.13.
 
