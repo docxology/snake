@@ -1,6 +1,8 @@
 """Tests for analysis modules."""
 
 import unittest
+
+import snake_in_box.analysis as analysis
 from snake_in_box.analysis.analyze_dimensions import (
     analyze_single_dimension,
     analyze_dimensions,
@@ -43,6 +45,10 @@ class TestAnalysis(unittest.TestCase):
         self.assertIn(2, results)
         self.assertIn(3, results)
     
+    def test_statistics_public_export(self):
+        self.assertIn("generate_statistics", analysis.__all__)
+        self.assertIs(analysis.generate_statistics, generate_statistics)
+
     def test_generate_statistics(self):
         """Test statistics generation."""
         results = {
