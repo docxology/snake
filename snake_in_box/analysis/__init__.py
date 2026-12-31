@@ -1,4 +1,8 @@
-from .analyze_dimensions import analyze_dimensions, analyze_single_dimension
+from .analyze_dimensions import (
+    analyze_dimensions,
+    analyze_single_dimension,
+    generate_statistics,
+)
 from .reporting import (
     generate_analysis_report,
     generate_validation_report,
@@ -16,6 +20,7 @@ from .exponential_analysis import (
 __all__ = [
     "analyze_dimensions",
     "analyze_single_dimension",
+    "generate_statistics",
     "generate_analysis_report",
     "generate_validation_report",
     "generate_performance_report",

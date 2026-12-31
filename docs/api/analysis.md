@@ -60,6 +60,21 @@ for dim, result in results.items():
     print(f"Dim {dim}: {result['length']}")
 ```
 
+### `generate_statistics(results: Dict[int, Dict]) -> Dict`
+
+Import `generate_statistics` from `snake_in_box.analysis` to summarize the
+dictionary returned by `analyze_dimensions`. The summary counts valid and
+invalid snakes, distinguishes stored paths from search results, and reports
+total and average search times and path lengths.
+
+```python
+from snake_in_box.analysis import analyze_dimensions, generate_statistics
+
+results = analyze_dimensions([1, 2], verbose=False)
+stats = generate_statistics(results)
+assert stats["total_dimensions"] == 2
+```
+
 ### `generate_analysis_report(results: Dict[int, Dict], output_file: str = "analysis_report.md", format: str = "markdown") -> str`
 
 Generate comprehensive analysis report in Markdown or HTML format.
